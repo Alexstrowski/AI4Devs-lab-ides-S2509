@@ -3,11 +3,13 @@
 ## Historia de Usuario: Añadir Candidato al Sistema ATS
 
 ### Objetivo
+
 Desarrollar la API REST necesaria para gestionar candidatos, incluyendo endpoints para crear, validar datos y manejar carga de archivos CV.
 
 ## Checklist de Implementación
 
 ### 1. Configuración Inicial del Servidor
+
 - [ ] Instalar dependencias necesarias:
   - [ ] `multer` para manejo de archivos
   - [ ] `cors` para permitir requests del frontend
@@ -18,6 +20,7 @@ Desarrollar la API REST necesaria para gestionar candidatos, incluyendo endpoint
 - [ ] Agregar middleware para parsing de JSON y form-data
 
 ### 2. Estructura de Archivos
+
 - [ ] Crear directorio `backend/src/routes/`
 - [ ] Crear directorio `backend/src/controllers/`
 - [ ] Crear directorio `backend/src/middleware/`
@@ -25,6 +28,7 @@ Desarrollar la API REST necesaria para gestionar candidatos, incluyendo endpoint
 - [ ] Crear directorio `backend/uploads/` para almacenar CVs
 
 ### 3. Middleware de Validación
+
 - [ ] Crear `backend/src/middleware/validation.ts`:
   - [ ] Validador para email válido
   - [ ] Validador para campos obligatorios no vacíos
@@ -32,13 +36,14 @@ Desarrollar la API REST necesaria para gestionar candidatos, incluyendo endpoint
   - [ ] Validador para tamaño máximo de archivo
 
 ### 4. Controlador de Candidatos
+
 - [ ] Crear `backend/src/controllers/candidateController.ts`:
   - [ ] Función `createCandidate` para crear nuevo candidato
-  - [ ] Función `getCandidates` para listar candidatos (para validaciones)
   - [ ] Manejo de errores específicos (email duplicado, etc.)
   - [ ] Integración con Prisma Client
 
 ### 5. Rutas de la API
+
 - [ ] Crear `backend/src/routes/candidates.ts`:
   - [ ] `POST /api/candidates` - Crear candidato con CV opcional
   - [ ] Configurar multer para manejar upload de archivos
@@ -46,6 +51,7 @@ Desarrollar la API REST necesaria para gestionar candidatos, incluyendo endpoint
   - [ ] Conectar con controladores
 
 ### 6. Manejo de Archivos
+
 - [ ] Configurar multer para:
   - [ ] Almacenar archivos en `backend/uploads/`
   - [ ] Validar tipos de archivo (PDF, DOCX)
@@ -53,6 +59,7 @@ Desarrollar la API REST necesaria para gestionar candidatos, incluyendo endpoint
   - [ ] Generar nombres únicos para evitar conflictos
 
 ### 7. Manejo de Errores
+
 - [ ] Crear `backend/src/middleware/errorHandler.ts`:
   - [ ] Manejo de errores de validación
   - [ ] Manejo de errores de base de datos
@@ -60,12 +67,14 @@ Desarrollar la API REST necesaria para gestionar candidatos, incluyendo endpoint
   - [ ] Respuestas consistentes con códigos HTTP apropiados
 
 ### 8. Tipos TypeScript
+
 - [ ] Crear `backend/src/types/candidate.ts`:
   - [ ] Interface para datos de entrada del candidato
   - [ ] Interface para respuesta de la API
   - [ ] Tipos para errores de validación
 
 ### 9. Integración y Testing
+
 - [ ] Actualizar el archivo principal `index.ts`:
   - [ ] Importar y usar las nuevas rutas
   - [ ] Aplicar middleware globales
@@ -95,6 +104,7 @@ backend/uploads/
 ## Endpoints de la API
 
 ### POST /api/candidates
+
 ```json
 // Request (multipart/form-data)
 {
@@ -148,7 +158,7 @@ npm test     # Para ejecutar tests
 
 - **Email**: Formato válido y único en sistema
 - **Campos obligatorios**: No pueden estar vacíos
-- **Archivo CV**: 
+- **Archivo CV**:
   - Tipos permitidos: PDF, DOCX
   - Tamaño máximo: 5MB
   - Opcional (puede enviarse después)
